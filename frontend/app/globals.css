@@ -1,0 +1,111 @@
+/* Base rules transcribed from the original <helmet> block. */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #FAF9F6;
+  color: #14263C;
+  font-family: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: #1F5D8C; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #17496F; }
+
+:focus-visible { outline: 3px solid #1F5D8C; outline-offset: 3px; border-radius: 4px; }
+
+button, input, textarea, select { font-family: inherit; }
+::selection { background: #CFE2EF; color: #14263C; }
+
+@keyframes bg-spin { to { transform: rotate(360deg); } }
+@keyframes bg-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Skip link */
+.bg-skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  transition: top .18s ease-out;
+  background: #14263C;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font: 600 15px/1 'Figtree', sans-serif;
+  text-decoration: none;
+}
+.bg-skip:focus { top: 16px; color: #FFFFFF; }
+
+/*
+ * The static build switched between desktop and mobile chrome with a JS width
+ * check, which cannot run before hydration. Media queries do the same job here,
+ * so the correct header renders on the first paint at every breakpoint.
+ */
+.bg-desktop-only { display: flex; }
+.bg-mobile-only { display: none; }
+
+@media (max-width: 1219px) {
+  .bg-desktop-only { display: none; }
+  .bg-mobile-only { display: flex; }
+}
+
+/* Sticky mobile action bar: only ever visible on small screens. */
+.bg-sticky-bar,
+.bg-sticky-spacer { display: none; }
+
+@media (max-width: 1219px) {
+  .bg-sticky-bar { display: flex; }
+  .bg-sticky-spacer { display: block; }
+}
+
+/* Hover treatments, previously expressed as style-hover attributes. */
+.bg-hover-card:hover { border-color: #1F5D8C !important; background: #F2F8FC !important; }
+.bg-hover-card-light:hover { border-color: #1F5D8C !important; background: #F7FBFD !important; }
+.bg-hover-primary:hover { background: #17496F !important; border-color: #17496F !important; }
+.bg-hover-dark:hover { background: #1B3350 !important; }
+.bg-hover-white:hover { background: #E9EEF3 !important; }
+.bg-hover-border:hover { border-color: #1F5D8C !important; }
+.bg-hover-mint:hover { border-color: #7FB79A !important; }
+.bg-hover-nav:hover { background: #EFEDE6 !important; color: #14263C !important; }
+.bg-hover-row:hover { background: #F7FBFD !important; }
+.bg-hover-footer-link:hover { color: #FFFFFF !important; }
+.bg-hover-dismiss:hover { color: #FFFFFF !important; border-color: #5C7288 !important; }
+
+/* Inputs pick up the focus treatment from the source design. */
+.bg-input:focus { border-color: #1F5D8C !important; background: #FFFFFF !important; outline: none; }
+.bg-input:focus-visible { outline: 3px solid #1F5D8C; outline-offset: 2px; }
+
+/* Scroll reveal. Elements start hidden only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .bg-reveal { opacity: 0; transform: translateY(16px); }
+  .bg-reveal.bg-reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity .5s ease-out, transform .5s ease-out;
+  }
+}
+
+/* Visually hidden but available to screen readers. */
+.bg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Admin tables scroll horizontally rather than breaking the layout on phones. */
+.bg-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bg-table-scroll table { min-width: 720px; border-collapse: collapse; width: 100%; }
